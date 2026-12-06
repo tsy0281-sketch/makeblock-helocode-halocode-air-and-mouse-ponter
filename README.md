@@ -1,9 +1,9 @@
-# HaloCode Air Mouse & Racing Wheel
+# HaloCode Air Mouse & controller
 
-Turn a **Makeblock HaloCode** into a PC **Air Mouse Pointer** and **Xbox 360 Steering Wheel / Gamepad** over USB—while keeping Makeblock's original factory firmware 100% intact.
+Turn a **Makeblock HaloCode** into a PC **Air Mouse Pointer** and **Xbox 360 Steering Wheel / Gamepad** over USBâ€”while keeping Makeblock's original factory firmware 100% intact.
 
 ## Features
-* **Stock Firmware Safe:** Runs as a standard MicroPython script in mBlock 5—no custom ROM flashing required.
+* **Stock Firmware Safe:** Runs as a standard MicroPython script in mBlock 5â€”no custom ROM flashing required.
 * **Dual Modes:**
   * **Air Mouse Mode:** Point directly at your screen using Yaw + Pitch with a One-Euro adaptive filter and Anti-Slip Click Lock.
   * **Gamepad / Wheel Mode:** Emulates a virtual Xbox 360 controller (`vgamepad`) using Roll for steering and Pitch for throttle/brake.
