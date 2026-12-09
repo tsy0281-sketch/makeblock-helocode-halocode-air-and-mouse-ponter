@@ -1,0 +1,11 @@
+{
+  "mode": "Steering Wheel",
+  "color": 0,
+  "brightness": 0.3199999999999993,
+  "lock": 90.0,
+  "deadzone": 3.6,
+  "curve": "Smooth",
+  "invert_x": false,
+  "invert_y": false,
+  "pad_pedals": false
+}

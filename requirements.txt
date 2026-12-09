@@ -1,3 +1,6 @@
-pyserial
-vgamepad
-pynput
+customtkinter>=5.2
+pyserial>=3.5
+vgamepad>=0.1
+pynput>=1.7
+pystray>=0.19
+pillow>=10.0

@@ -1,27 +1,20 @@
-# HaloCode Air Mouse & controller
+# HaloCode Studio & Wheel
 
-Turn a **Makeblock HaloCode** into a PC **Air Mouse Pointer** and **Xbox 360 Steering Wheel / Gamepad** over USB—while keeping Makeblock's original factory firmware 100% intact.
+A dark Windows dashboard for a stock-firmware Makeblock HaloCode. It reads the existing eight-field serial stream and keeps the board protocol unchanged.
 
-## Features
-* **Stock Firmware Safe:** Runs as a standard MicroPython script in mBlock 5—no custom ROM flashing required.
-* **Dual Modes:**
-  * **Air Mouse Mode:** Point directly at your screen using Yaw + Pitch with a One-Euro adaptive filter and Anti-Slip Click Lock.
-  * **Gamepad / Wheel Mode:** Emulates a virtual Xbox 360 controller (`vgamepad`) using Roll for steering and Pitch for throttle/brake.
-* **Built-In Controls:**
-  * **Touchpad 0 + 1 together:** Instant center calibration.
-  * **Touchpads 0, 1, 2, 3:** Left Click, Right Click, Scroll Up, Scroll Down (or `A, B, X, Y` in Gamepad mode).
-  * **Single-click middle button:** Pause / Resume.
-  * **Double-click middle button:** Switch Air Mouse / Gamepad mode.
-  * **Triple-click middle button:** Cycle 7 RGB LED colors.
-  * **Hold middle button:** Smoothly dim / brighten the LED ring.
+## Setup
 
-## Quick Setup
-1. **Upload Board Code:** Open `halocode_board.py` in **mBlock 5** (Python tab, **Upload** mode), upload it to your HaloCode, and click **Disconnect**.
-2. **Install PC Dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. **Run PC Bridge (Windows):**
-   ```bash
-   python pc_bridge.py
-   ```
+1. Upload `halocode_board.py` to the HaloCode using mBlock 5, then disconnect mBlock.
+2. Install Python 3.10+ and the virtual gamepad driver (ViGEmBus).
+3. Run `python -m pip install -r requirements.txt`.
+4. Run `python app.py`.
+
+## Controls
+
+- Air Mouse: yaw and pitch point; touchpads 0/1 click, 2/3 scroll. `C` recenters.
+- Steering Wheel: roll steers; pitch or touchpads 0/1 control gas and brake; 2/3 shift, center button handbrake.
+- Gamepad: tilt drives the left stick; touchpads 0–3 map A/B/X/Y.
+- Center button: single click pauses, double click cycles modes, triple click cycles preview color, hold adjusts preview brightness.
+- The dashboard reconnects to CH340/USB serial automatically. `joy.cpl`, mini HUD, tray mode and `config.json` settings are included.
+
+The board firmware emits `yaw,pitch,roll,btn,t0,t1,t2,t3` at 115200 baud. Its stream is telemetry only, so the color and brightness controls affect the dashboard's 12-LED preview; they do not send commands to the physical board LEDs.
